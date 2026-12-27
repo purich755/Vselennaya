@@ -27,7 +27,6 @@ const body = `
 <section class="sky" id="top" data-sky>
   <div class="stage">
     <picture class="poster"><source media="(max-aspect-ratio:9/10)" type="image/avif" srcset="assets/img/hero-p.avif"><source media="(max-aspect-ratio:9/10)" srcset="assets/img/hero-p.webp"><source type="image/avif" srcset="assets/img/hero-l.avif"><img src="assets/img/hero-l.webp" width="1920" height="1080" alt="Подвесной мобиль из самодельных планет перед синей стеной с нарисованными облаками и звёздами: грифельный шар с кольцом-линейкой, зеркальный шар, шахматный, фетровый глобус, шар из кирпичиков, театральный занавес и клубок пряжи" fetchpriority="high"></picture>
-    <video class="loop" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
     <canvas class="film" aria-hidden="true"></canvas>
     <div class="hero">
       <h1>Целая вселенная <span>во${N}дворе на${N}Карбышева</span></h1>
@@ -128,7 +127,7 @@ const body = `
   <p>${ty('Демонстрационный макет сайта. Цены и расписание из группы клуба ВКонтакте, декабрь 2026 года.')}</p>
 </div></footer>`;
 
-const film = fs.existsSync('assets/fl/000.avif') ? hash('assets/fl/000.avif').slice(0, 5) : '1', vs = ['yarn', 'rooms'].map(n => `${n}:'${hash(`js/${n}.js`)}'`).join(',') + `,film:'${film}'`;
+const film = hash('assets/flow/fl.json').slice(0, 5), vs = ['yarn', 'rooms'].map(n => `${n}:'${hash(`js/${n}.js`)}'`).join(',') + `,film:'${film}',filmjs:'${hash('js/film.js')}'`;
 const html = `<!doctype html>
 <html lang="ru" class="static"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
